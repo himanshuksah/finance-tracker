@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Local/private configuration
+.env
+.env.*
+!.env.example
+/api/config.local.php
+
+# Logs and local tooling
+*.log
+.DS_Store
+.vscode/
+.idea/
+

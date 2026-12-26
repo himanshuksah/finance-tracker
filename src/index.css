@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 23% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 175 77% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 175 77% 35%;
+
+    --radius: 0.75rem;
+
+    --menu-gradient-start: 142 71% 45%;
+    --menu-gradient-end: 175 77% 35%;
+    --income-gradient-start: 142 71% 45%;
+    --income-gradient-end: 175 77% 35%;
+    --expense-gradient-start: 0 84% 60%;
+    --expense-gradient-end: 350 89% 60%;
+    --chart-1: 175 77% 35%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 350 89% 60%;
+    --chart-4: 24 95% 53%;
+    --chart-5: 210 100% 50%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 175 77% 40%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 175 77% 45%;
+
+    --menu-gradient-start: 142 71% 45%;
+    --menu-gradient-end: 175 77% 40%;
+    --income-gradient-start: 142 71% 45%;
+    --income-gradient-end: 175 77% 40%;
+    --expense-gradient-start: 0 84% 60%;
+    --expense-gradient-end: 350 89% 60%;
+    --chart-1: 175 77% 45%;
+    --chart-2: 142 71% 50%;
+    --chart-3: 350 89% 60%;
+    --chart-4: 24 95% 58%;
+    --chart-5: 210 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Better touch targets on mobile */
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .testimonial-marquee {
+    @apply flex items-stretch gap-4 sm:gap-6 w-max;
+    animation: marquee-right 70s linear infinite;
+    will-change: transform;
+  }
+
+  .group:hover .testimonial-marquee {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-marquee {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
